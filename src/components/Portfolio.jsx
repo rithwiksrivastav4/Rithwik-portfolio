@@ -110,7 +110,7 @@ export default function Portfolio() {
   const angleStep = totalCerts > 0 ? (360 / totalCerts) : 0;
 
   // detect touch devices
-  const isTouch = typeof window !== 'undefined' && (('ontouchstart' in window) || (typeof navigator !== 'undefined' && navigator.maxTouchPoints && navigator.maxTouchPoints > 0));
+  //const isTouch = typeof window !== 'undefined' && (('ontouchstart' in window) || (typeof navigator !== 'undefined' && navigator.maxTouchPoints && navigator.maxTouchPoints > 0));
 
   // persist theme to localStorage and apply on load
   useEffect(()=>{
