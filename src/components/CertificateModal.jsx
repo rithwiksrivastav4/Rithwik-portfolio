@@ -1,69 +1,106 @@
-import React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useEffect, useId, useRef } from "react";
 import { X, Award } from "lucide-react";
 
 export default function CertificateModal({ certificate, onClose }) {
-  if (!certificate) return null;
+  const dialogRef = useRef(null);
+  const titleId = useId();
+  const pressedOutsideRef = useRef(false);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return undefined;
+
+    if (certificate) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    } else if (dialog.open) {
+      dialog.close();
+    }
+    return undefined;
+  }, [certificate]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return undefined;
+
+    const handleClose = () => {
+      dialog.returnValue = "";
+      onClose?.();
+    };
+
+    dialog.addEventListener("close", handleClose);
+    return () => dialog.removeEventListener("close", handleClose);
+  }, [onClose]);
+
+  const isOutside = (e, dialog) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
 
   return (
-    <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
-        {/* Backdrop */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 bg-slate-900/40 backdrop-blur-md"
-        />
-
-        {/* Modal Box */}
-        <motion.div
-          initial={{ scale: 0.9, opacity: 0, y: 20 }}
-          animate={{ scale: 1, opacity: 1, y: 0 }}
-          exit={{ scale: 0.9, opacity: 0, y: 20 }}
-          className="relative w-full max-w-3xl rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-2xl z-10 space-y-6 overflow-hidden"
-        >
-          {/* Header */}
-          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200">
+    <dialog
+      ref={dialogRef}
+      closedby="any"
+      aria-labelledby={titleId}
+      onPointerDown={(e) => {
+        if (dialogRef.current) pressedOutsideRef.current = isOutside(e, dialogRef.current);
+      }}
+      onPointerUp={(e) => {
+        if (dialogRef.current && pressedOutsideRef.current && isOutside(e, dialogRef.current)) {
+          dialogRef.current.close();
+        }
+        pressedOutsideRef.current = false;
+      }}
+      className="portfolio-dialog w-full max-w-3xl rounded-lg text-left outline-none"
+    >
+      {certificate && (
+        <div className="relative overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-6 sm:p-8 shadow-2xl space-y-6">
+          <div className="flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="p-2.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--border-hairline)] shrink-0">
                 <Award size={20} />
               </div>
-              <div>
-                <h3 className="text-xl font-bold text-slate-900">{certificate.name}</h3>
-                <p className="text-xs text-indigo-600 font-mono font-semibold">{certificate.category}</p>
+              <div className="min-w-0">
+                <h1 id={titleId} className="text-lg sm:text-xl font-display font-bold text-[var(--text-heading)] truncate">
+                  {certificate.name}
+                </h1>
+                <p className="text-xs text-[var(--accent-primary)] font-mono font-semibold">
+                  {certificate.category}
+                </p>
               </div>
             </div>
             <button
-              onClick={onClose}
-              className="p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200 transition"
+              type="button"
+              autoFocus
+              onClick={() => dialogRef.current?.close()}
+              aria-label="Close certificate preview"
+              className="p-2 rounded-xl bg-slate-100 dark:bg-zinc-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-zinc-800 transition-colors"
             >
               <X size={18} />
             </button>
           </div>
 
-          {/* Certificate High-Res Image Preview */}
-          <div className="relative w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 max-h-[60vh] flex items-center justify-center p-2">
+          <div className="relative w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900 max-h-[62dvh] flex items-center justify-center p-2">
             <img
               src={certificate.src}
-              alt={certificate.name}
-              className="max-h-[55vh] w-auto object-contain rounded-xl shadow-md"
+              alt={`${certificate.name} certificate`}
+              className="max-h-[58dvh] w-auto object-contain rounded-xl shadow-sm"
             />
           </div>
 
-          {/* Footer Action */}
-          <div className="flex items-center justify-between pt-2 text-xs font-mono text-slate-500">
-            <span>Verified Credentials</span>
+          <div className="flex items-center justify-between pt-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+            <span>Verified Credential Document</span>
             <button
-              onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-sans font-semibold text-xs shadow-md"
+              type="button"
+              onClick={() => dialogRef.current?.close()}
+              className="px-4 py-2 rounded-md bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-sans font-semibold text-xs shadow-sm transition-colors"
             >
               Close Preview
             </button>
           </div>
-        </motion.div>
-      </div>
-    </AnimatePresence>
+        </div>
+      )}
+    </dialog>
   );
 }

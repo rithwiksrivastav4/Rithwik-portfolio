@@ -1,68 +1,78 @@
 import React from "react";
-import { ArrowUp, Heart } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { CONTACT } from "../data/portfolioData";
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
 export default function Footer() {
+  const prefersReduced = usePrefersReducedMotion();
+
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
   };
 
   return (
-    <footer className="relative bg-slate-100/80 border-t border-slate-200 pt-12 pb-8 overflow-hidden">
-      {/* Animated Gradient Divider */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-indigo-500 to-transparent" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-200">
+    <footer className="relative bg-[var(--bg-main)] py-12">
+      <div className="gutter-x space-y-8">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[var(--border-hairline)]">
           {/* Brand */}
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center font-black text-white text-sm shadow-md">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#101828] dark:bg-[#F8FAFC] font-display font-extrabold text-xs text-white dark:text-[#101828]">
               RS
-            </div>
+            </span>
             <div>
-              <div className="font-bold text-slate-900 text-sm flex items-center gap-2">
+              <div className="font-display font-bold text-sm text-[var(--text-heading)]">
                 {CONTACT.name}
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 border border-indigo-200">
-                  DevOps & Cloud
-                </span>
               </div>
-              <p className="text-xs text-slate-500 font-mono mt-0.5">
+              <p className="text-xs text-[var(--text-muted)]">
                 {CONTACT.title}
               </p>
             </div>
           </div>
 
-          {/* Quick Footer Links */}
-          <div className="flex flex-wrap items-center gap-6 text-xs font-semibold text-slate-600">
-            <a href="#about" className="hover:text-indigo-600 transition">About</a>
-            <a href="#skills" className="hover:text-indigo-600 transition">Skills</a>
-            <a href="#experience" className="hover:text-indigo-600 transition">Experience</a>
-            <a href="#projects" className="hover:text-indigo-600 transition">Projects</a>
-            <a href="#certificates" className="hover:text-indigo-600 transition">Certificates</a>
-            <a href="#education" className="hover:text-indigo-600 transition">Education</a>
-            <a href="#contact" className="hover:text-indigo-600 transition">Contact</a>
-          </div>
+          {/* Footer Navigation */}
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-[var(--text-secondary)]"
+          >
+            {[
+              { label: "About", href: "#about" },
+              { label: "Services", href: "#services" },
+              { label: "Skills", href: "#skills" },
+              { label: "Experience", href: "#experience" },
+              { label: "Projects", href: "#projects" },
+              { label: "Certificates", href: "#certificates" },
+              { label: "Education", href: "#education" },
+              { label: "Contact", href: "#contact" },
+            ].map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="relative hover:text-[var(--text-heading)] transition-colors after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-[var(--accent-primary)] after:transition-transform after:duration-200 hover:after:scale-x-100"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
 
-          {/* Back to Top CTA */}
+          {/* Back to Top */}
           <button
+            type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="p-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-indigo-600 border border-slate-200 transition-all duration-300 hover:scale-105 flex items-center gap-2 text-xs font-mono shadow-sm"
+            className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-heading)] hover:text-[var(--accent-primary)] transition-colors"
           >
             <span>Back to Top</span>
-            <ArrowUp size={16} className="text-indigo-600" />
+            <ArrowUp size={14} aria-hidden="true" />
           </button>
         </div>
 
-        {/* Copyright & Sign-off */}
-        <div className="flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-slate-500 gap-4">
+        {/* Bottom Copyright */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-[var(--text-muted)] gap-3">
           <div>
             © {new Date().getFullYear()} {CONTACT.name}. All rights reserved.
           </div>
-          <div className="flex items-center gap-1.5">
-            <span>Built with React, Framer Motion &</span>
-            <Heart size={13} className="text-rose-500 fill-rose-500 animate-pulse" />
-            <span>DevOps Precision</span>
+          <div>
+            Full Stack Software Engineering &amp; Cloud Infrastructure
           </div>
         </div>
       </div>

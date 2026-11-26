@@ -1,156 +1,254 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { Cloud, Cpu, Activity, Code, Database, GitBranch, Wrench, Layers } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import { SKILLS_CATEGORIZED } from "../data/portfolioData";
+import SectionHeader from "./ui/SectionHeader";
+import LogoLoop from "./animations/LogoLoop";
+import AnimatedContent from "./animations/AnimatedContent";
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
-const CATEGORY_ICONS = {
-  Programming: Code,
-  Backend: Layers,
-  Frontend: Code,
-  Database: Database,
-  Cloud: Cloud,
-  DevOps: Cpu,
-  Monitoring: Activity,
-  "Version Control": GitBranch,
-  "Tools & Scripting": Wrench,
-};
-
-function SkillLogoItem({ name, src }) {
+function BrandLogo({ name, src, size = 28 }) {
   const [imgError, setImgError] = useState(false);
 
   if (imgError || !src) {
     return (
-      <div className="w-10 h-10 rounded-xl bg-indigo-100 border border-indigo-300 flex items-center justify-center font-bold text-indigo-900 text-sm shadow-sm">
+      <span className="inline-flex h-7 w-7 items-center justify-center rounded border border-[var(--border-hairline)] font-mono text-[11px] font-bold text-[var(--accent-primary)]">
         {name.substring(0, 2).toUpperCase()}
-      </div>
+      </span>
     );
   }
 
   return (
-    <img
-      src={src}
-      alt={name}
-      onError={() => setImgError(true)}
-      className="w-10 h-10 object-contain filter drop-shadow-sm group-hover:scale-110 transition-transform duration-300"
-    />
+    <span className="inline-flex h-8 w-8 items-center justify-center shrink-0 dark:rounded dark:bg-slate-100/90 dark:p-1">
+      <img
+        src={src}
+        alt={name}
+        width={size}
+        height={size}
+        loading="lazy"
+        onError={() => setImgError(true)}
+        className="w-full h-full object-contain transition-transform duration-200 group-hover:scale-105"
+      />
+    </span>
   );
 }
 
 export default function Skills() {
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [marqueePaused, setMarqueePaused] = useState(false);
+  const prefersReduced = usePrefersReducedMotion();
 
-  const categories = ["All", ...SKILLS_CATEGORIZED.map((c) => c.category)];
+  const categories = useMemo(() => ["All", ...SKILLS_CATEGORIZED.map((c) => c.category)], []);
 
-  const filteredCategories =
-    selectedCategory === "All"
-      ? SKILLS_CATEGORIZED
-      : SKILLS_CATEGORIZED.filter((c) => c.category === selectedCategory);
+  const filteredCategories = useMemo(
+    () =>
+      selectedCategory === "All"
+        ? SKILLS_CATEGORIZED
+        : SKILLS_CATEGORIZED.filter((c) => c.category === selectedCategory),
+    [selectedCategory]
+  );
+
+  const { primaryTrack, infraTrack } = useMemo(() => {
+    const appCategories = new Set(["Programming", "Backend", "Frontend", "Database", "Cloud"]);
+    const track1 = [];
+    const track2 = [];
+
+    SKILLS_CATEGORIZED.forEach((group) => {
+      group.skills.forEach((skill) => {
+        const entry = { src: skill.logo, title: skill.name, alt: `${skill.name} logo` };
+        if (appCategories.has(group.category)) {
+          track1.push(entry);
+        } else {
+          track2.push(entry);
+        }
+      });
+    });
+
+    return { primaryTrack: track1, infraTrack: track2 };
+  }, []);
+
+  const renderOpenLogo = (item) => (
+    <div className="group flex items-center gap-3 px-2 py-1 select-none">
+      <BrandLogo name={item.title} src={item.src} size={26} />
+      <span className="text-sm font-semibold text-[var(--text-heading)] whitespace-nowrap group-hover:text-[var(--accent-primary)] transition-colors">
+        {item.title}
+      </span>
+    </div>
+  );
 
   return (
-    <section id="skills" className="py-20 relative overflow-hidden bg-white border-t border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-mono font-bold shadow-sm"
-          >
-            <Cpu size={15} /> TECH STACK & TOOLING CATALOG
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900"
-          >
-            Technical Proficiency & <span className="gradient-text-indigo">Tool Stack</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-slate-800 text-base font-medium leading-relaxed"
-          >
-            Structured index of programming languages, frameworks, cloud platforms, databases, and DevOps tools.
-          </motion.p>
+    <section
+      id="skills"
+      tabIndex={-1}
+      className="section-space relative bg-[var(--bg-main)] border-b border-[var(--border-hairline)] outline-none"
+    >
+      <div className="gutter-x space-y-14">
+        {/* Open Section Title */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div className="lg:col-span-8 min-w-0">
+            <SectionHeader
+              index="03"
+              eyebrow="Tech Stack & Ecosystem"
+              title="Technical Proficiency &"
+              accentTitle="Tool Stack"
+              animation="float"
+            />
+          </div>
+          <div className="lg:col-span-4 min-w-0">
+            <p className="text-base text-[var(--text-secondary)] leading-[1.7] max-w-[44ch]">
+              Structured ecosystem across programming languages, full-stack frameworks, relational databases, cloud platforms, and deployment tooling.
+            </p>
+          </div>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+        {/* Full-Width Open Logo Loop (Zero outer frame box) */}
+        <div className="border-y border-[var(--border-hairline)] py-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs font-mono font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
+              Core Engineering &amp; Cloud Ecosystem
+            </span>
+            {!prefersReduced && (
+              <button
+                type="button"
+                onClick={() => setMarqueePaused((p) => !p)}
+                className="inline-flex items-center gap-1.5 rounded border border-[var(--border-hairline)] px-3 py-1.5 text-xs font-medium text-[var(--text-heading)] hover:border-[var(--accent-primary)] transition-colors"
+              >
+                {marqueePaused ? (
+                  <>
+                    <Play size={12} className="text-[var(--accent-primary)]" aria-hidden="true" />
+                    <span>Resume Motion</span>
+                  </>
+                ) : (
+                  <>
+                    <Pause size={12} className="text-[var(--accent-primary)]" aria-hidden="true" />
+                    <span>Pause Motion</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
+
+          {prefersReduced ? (
+            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-y-4 gap-x-6 pt-2">
+              {[...primaryTrack, ...infraTrack].map((item) => (
+                <div key={item.title} className="flex items-center gap-2.5">
+                  <BrandLogo name={item.title} src={item.src} size={22} />
+                  <span className="truncate text-xs font-semibold text-[var(--text-heading)]">
+                    {item.title}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="space-y-2">
+              <LogoLoop
+                logos={primaryTrack}
+                direction="left"
+                speed={32}
+                hoverSpeed={0}
+                paused={marqueePaused}
+                gap={36}
+                fadeOut={true}
+                fadeOutWidth={0.07}
+                labels="none"
+                scaleOnHover={true}
+                renderItem={renderOpenLogo}
+                ariaLabel="Application, Database, and Cloud Technologies"
+                className="!py-2"
+              />
+              <LogoLoop
+                logos={infraTrack}
+                direction="right"
+                speed={28}
+                hoverSpeed={0}
+                paused={marqueePaused}
+                gap={36}
+                fadeOut={true}
+                fadeOutWidth={0.07}
+                labels="none"
+                scaleOnHover={true}
+                renderItem={renderOpenLogo}
+                ariaLabel="DevOps, CI/CD, Monitoring, and Scripting Technologies"
+                className="!py-2"
+              />
+            </div>
+          )}
+        </div>
+
+        {/* Open Category Underline Navigation Tabs */}
+        <div
+          role="tablist"
+          aria-label="Filter technologies by category"
+          className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[var(--border-hairline)]"
+        >
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat;
             return (
               <button
                 key={cat}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-300 flex items-center gap-1.5 ${
+                className={`relative pb-3 text-sm font-medium transition-colors duration-200 whitespace-nowrap ${
                   isSelected
-                    ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20 border border-indigo-500"
-                    : "bg-slate-100 text-slate-800 hover:text-indigo-700 hover:bg-slate-200 border border-slate-300"
+                    ? "text-[var(--text-heading)] font-semibold"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-heading)]"
                 }`}
               >
-                {cat}
+                <span>{cat}</span>
+                {isSelected && (
+                  <motion.span
+                    layoutId="skillCategoryUnderline"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute left-0 right-0 -bottom-[1px] h-[2px] bg-[var(--accent-primary)]"
+                    aria-hidden="true"
+                  />
+                )}
               </button>
             );
           })}
         </div>
 
-        {/* Skill Groups Grid */}
-        <div className="mt-14 space-y-12">
-          {filteredCategories.map((group) => {
-            const CategoryIcon = CATEGORY_ICONS[group.category] || Cpu;
+        {/* Categorized Open Skill Rows (No Boxed Tiles) */}
+        <div className="divide-y divide-[var(--border-hairline)]">
+          {filteredCategories.map((group) => (
+            <AnimatedContent
+              key={group.category}
+              distance={14}
+              duration={0.45}
+              trigger="scroll"
+              className="py-8 sm:py-10 first:pt-2 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start"
+            >
+              <div className="lg:col-span-4 min-w-0 flex items-baseline justify-between lg:block space-y-1">
+                <h3 className="text-xl sm:text-2xl font-display font-bold text-[var(--text-heading)]">
+                  {group.category}
+                </h3>
+                <span className="font-mono text-xs text-[var(--text-muted)]">
+                  {group.skills.length} {group.skills.length === 1 ? "technology" : "technologies"}
+                </span>
+              </div>
 
-            return (
-              <motion.div
-                key={group.category}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="space-y-6"
-              >
-                {/* Category Header */}
-                <div className="flex items-center gap-3 border-b border-slate-200 pb-3">
-                  <div className="p-2 rounded-xl bg-indigo-100 text-indigo-800 border border-indigo-200">
-                    <CategoryIcon size={20} />
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-900">
-                    {group.category}
-                  </h3>
-                  <span className="text-xs font-mono font-bold px-3 py-0.5 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-200">
-                    {group.skills.length} tools
-                  </span>
-                </div>
-
-                {/* Skill Cards Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                  {group.skills.map((skill) => (
-                    <div
-                      key={skill.name}
-                      className="group relative p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-indigo-500 transition-all duration-300 hover:-translate-y-1.5 shadow-sm hover:shadow-md flex flex-col items-center text-center space-y-3 cursor-pointer overflow-hidden"
-                    >
-                      {/* Skill Logo */}
-                      <SkillLogoItem name={skill.name} src={skill.logo} />
-
-                      {/* Skill Name */}
-                      <div className="font-extrabold text-sm text-slate-900 group-hover:text-indigo-700 transition-colors">
+              <div className="lg:col-span-8 min-w-0 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-6">
+                {group.skills.map((skill) => (
+                  <div
+                    key={skill.name}
+                    className="group flex items-start gap-3.5"
+                  >
+                    <BrandLogo name={skill.name} src={skill.logo} size={28} />
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="font-display font-bold text-base text-[var(--text-heading)] group-hover:text-[var(--accent-primary)] transition-colors">
                         {skill.name}
                       </div>
-
-                      {/* Tooltip Description */}
-                      <p className="text-[11px] font-medium text-slate-700 leading-snug line-clamp-2">
+                      <p className="text-sm text-[var(--text-secondary)] leading-snug">
                         {skill.desc}
                       </p>
                     </div>
-                  ))}
-                </div>
-              </motion.div>
-            );
-          })}
+                  </div>
+                ))}
+              </div>
+            </AnimatedContent>
+          ))}
         </div>
       </div>
     </section>

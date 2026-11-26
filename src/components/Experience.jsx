@@ -1,125 +1,162 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { Briefcase, Calendar, MapPin, ChevronRight, Building2 } from "lucide-react";
+import React, { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { EXPERIENCE } from "../data/portfolioData";
+import SectionHeader from "./ui/SectionHeader";
+import AnimatedContent from "./animations/AnimatedContent";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Experience() {
+  const timelineRef = useRef(null);
+  const progressLineRef = useRef(null);
+
+  useEffect(() => {
+    const container = timelineRef.current;
+    const progressEl = progressLineRef.current;
+    if (!container || !progressEl) return undefined;
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(
+        progressEl,
+        { scaleY: 0, transformOrigin: "top center" },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: container,
+            start: "top 75%",
+            end: "bottom 75%",
+            scrub: true,
+          },
+        }
+      );
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
-    <section id="experience" className="py-20 relative overflow-hidden bg-slate-50 border-t border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-mono font-bold shadow-sm"
-          >
-            <Briefcase size={15} /> WORK HISTORY & CAREER TIMELINE
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900"
-          >
-            Professional Software & <span className="gradient-text-indigo">DevOps Experience</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-slate-800 text-base font-medium leading-relaxed"
-          >
-            Track record across full-stack software development, Drupal CMS customization, Python Django microservices, and cloud infrastructure management.
-          </motion.p>
+    <section
+      id="experience"
+      tabIndex={-1}
+      className="section-space relative bg-[var(--bg-alt)] border-b border-[var(--border-hairline)] outline-none"
+    >
+      <div className="gutter-x space-y-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div className="lg:col-span-8 min-w-0">
+            <SectionHeader
+              index="04"
+              eyebrow="Work History & Career Timeline"
+              title="Professional Software &"
+              accentTitle="DevOps Experience"
+              animation="float"
+            />
+          </div>
+          <div className="lg:col-span-4 min-w-0">
+            <p className="text-base text-[var(--text-secondary)] leading-[1.7] max-w-[44ch]">
+              Production experience across full-stack software development, enterprise Drupal CMS, Python Django microservices, and multi-cloud infrastructure operations.
+            </p>
+          </div>
         </div>
 
-        {/* Vertical Timeline */}
-        <div className="mt-16 relative">
-          <div className="absolute left-4 lg:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-indigo-500 via-purple-500 to-cyan-500 -translate-x-1/2 rounded-full opacity-40 hidden sm:block" />
+        {/* Open Chronological Timeline */}
+        <div ref={timelineRef} className="relative pl-6 sm:pl-10">
+          {/* Background track line */}
+          <div
+            className="absolute left-1.5 sm:left-3 top-2 bottom-2 w-px bg-[var(--border-hairline)]"
+            aria-hidden="true"
+          />
+          {/* Scroll-driven active progress line */}
+          <div
+            ref={progressLineRef}
+            className="absolute left-1.5 sm:left-3 top-2 bottom-2 w-[2px] -ml-[0.5px] bg-[var(--accent-primary)] origin-top"
+            aria-hidden="true"
+          />
 
-          <div className="space-y-12">
+          <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
             {EXPERIENCE.map((item, index) => {
-              const isEven = index % 2 === 0;
-
+              const isCurrent = index === 0;
               return (
-                <motion.div
+                <AnimatedContent
                   key={item.company + index}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.15 }}
-                  className={`relative flex flex-col ${
-                    isEven ? "lg:flex-row-reverse" : "lg:flex-row"
-                  } items-center gap-8`}
+                  distance={18}
+                  duration={0.5}
+                  delay={index * 0.06}
+                  trigger="scroll"
+                  className="relative py-10 sm:py-12"
                 >
-                  {/* Timeline Glowing Node */}
-                  <div className="absolute left-4 lg:left-1/2 -translate-x-1/2 top-8 z-20 hidden sm:flex items-center justify-center">
-                    <div className="w-8 h-8 rounded-full bg-white border-2 border-indigo-600 flex items-center justify-center shadow-md">
-                      <div className="w-2.5 h-2.5 rounded-full bg-indigo-600 animate-ping" />
+                  {/* Timeline node marker */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -left-[23px] sm:-left-[35px] top-11 sm:top-13 h-3 w-3 rounded-full border-2 border-[var(--bg-alt)] ${
+                      isCurrent
+                        ? "bg-emerald-600 dark:bg-emerald-400"
+                        : "bg-[var(--accent-primary)]"
+                    }`}
+                  />
+
+                  <article className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+                    {/* Left Column: Employment Period, Status & Location */}
+                    <div className="lg:col-span-4 min-w-0 space-y-2.5">
+                      <div className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent-primary)]">
+                        {item.duration}
+                      </div>
+                      <div className="text-sm font-medium text-[var(--text-secondary)]">
+                        {item.location}
+                      </div>
+                      <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            isCurrent
+                              ? "bg-emerald-600 dark:bg-emerald-400"
+                              : "bg-[var(--text-muted)]"
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span>{item.status}</span>
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Card Content */}
-                  <div className="w-full lg:w-1/2 pl-0 sm:pl-10 lg:pl-0">
-                    <div className="p-8 rounded-3xl bg-white border border-slate-200 hover:border-indigo-500 transition-all duration-300 shadow-sm hover:shadow-md space-y-6 group">
-                      {/* Header */}
-                      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <Building2 className="text-indigo-600 shrink-0" size={20} />
-                            <h3 className="text-xl font-black text-slate-900">
-                              {item.role}
-                            </h3>
-                          </div>
-                          <div className="text-sm font-bold text-indigo-700 flex items-center gap-2">
-                            <span>{item.company}</span>
-                            <span>•</span>
-                            <span className="text-slate-700 font-mono text-xs flex items-center gap-1">
-                              <MapPin size={13} /> {item.location}
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="flex flex-col items-end gap-1">
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-indigo-100 text-indigo-900 border border-indigo-200">
-                            <Calendar size={13} /> {item.duration}
-                          </span>
-                          <span className="text-[10px] uppercase font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200">
-                            {item.status}
-                          </span>
-                        </div>
+                    {/* Right Column: Role Details, Contributions & Stack */}
+                    <div className="lg:col-span-8 min-w-0 space-y-5">
+                      <div className="space-y-1">
+                        <h3 className="text-fluid-h3 font-display font-bold text-[var(--text-heading)]">
+                          {item.role}
+                        </h3>
+                        <p className="text-base font-semibold text-[var(--accent-primary)]">
+                          {item.company}
+                        </p>
                       </div>
 
-                      {/* Bullet Achievements */}
-                      <ul className="space-y-3 text-sm text-slate-800 font-medium leading-relaxed">
+                      <ul className="space-y-3 text-base text-[var(--text-body)] leading-[1.7] max-w-[65ch]">
                         {item.bullets.map((bullet, i) => (
                           <li key={i} className="flex items-start gap-3">
-                            <ChevronRight size={16} className="text-indigo-600 shrink-0 mt-1" />
+                            <span
+                              className="mt-2.5 h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] shrink-0"
+                              aria-hidden="true"
+                            />
                             <span>{bullet}</span>
                           </li>
                         ))}
                       </ul>
 
-                      {/* Tech Stack Pills */}
-                      <div className="pt-4 border-t border-slate-200 flex flex-wrap gap-1.5">
-                        {item.tech.map((t) => (
-                          <span
-                            key={t}
-                            className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-slate-100 text-slate-800 border border-slate-200"
-                          >
-                            {t}
+                      <div className="pt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-mono text-[var(--text-muted)]">
+                        {item.tech.map((t, i) => (
+                          <span key={t} className="inline-flex items-center gap-2">
+                            <span>{t}</span>
+                            {i < item.tech.length - 1 && (
+                              <span className="text-[var(--border-hairline)]" aria-hidden="true">
+                                /
+                              </span>
+                            )}
                           </span>
                         ))}
                       </div>
                     </div>
-                  </div>
-
-                  <div className="hidden lg:block lg:w-1/2" />
-                </motion.div>
+                  </article>
+                </AnimatedContent>
               );
             })}
           </div>

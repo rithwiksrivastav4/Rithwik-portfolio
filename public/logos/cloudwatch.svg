@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="cwGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4F8B" />
+      <stop offset="100%" stop-color="#E7157B" />
+    </linearGradient>
+  </defs>
+  <rect x="10" y="14" width="108" height="100" rx="18" fill="url(#cwGrad)" />
+  <circle cx="58" cy="60" r="24" fill="none" stroke="#ffffff" stroke-width="7" />
+  <path d="M75 77 L96 98" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
+  <path d="M44 65 L52 57 L58 63 L70 49" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

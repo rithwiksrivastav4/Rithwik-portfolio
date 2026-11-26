@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E4E7EC" stroke-width="1" opacity="0.7" />
+    </pattern>
+    <linearGradient id="topGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F5F7FA" />
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#topGlow)" />
+  <rect width="1200" height="750" fill="url(#grid)" />
+  <rect x="24" y="24" width="1152" height="702" rx="14" fill="#FFFFFF" fill-opacity="0.94" stroke="#D0D5DD" stroke-width="1.5" />
+
+  <!-- Top Bar -->
+  <rect x="24" y="24" width="1152" height="76" rx="14" fill="#F5F7FA" />
+  <line x1="24" y1="100" x2="1176" y2="100" stroke="#D0D5DD" stroke-width="1.5" />
+  <circle cx="66" cy="62" r="5" fill="#9CA3AF" />
+  <circle cx="86" cy="62" r="5" fill="#9CA3AF" />
+  <circle cx="106" cy="62" r="5" fill="#9CA3AF" />
+
+  <rect x="920" y="44" width="224" height="36" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5" />
+  <circle cx="942" cy="62" r="5" fill="#1D4ED8" />
+  <text x="958" y="67" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700" fill="#1E40AF">Production Live</text>
+
+  <!-- Title Block -->
+  <text x="64" y="156" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="700" fill="#1D4ED8">GOVERNMENT ENTERPRISE CMS &amp; FULL-STACK PLATFORM</text>
+  <text x="64" y="198" font-family="Manrope, Inter, system-ui, sans-serif" font-size="34" font-weight="800" fill="#101828">DRUPAL: SHOC (SADC Regional Government)</text>
+
+  <!-- Architecture Canvas -->
+  <rect x="64" y="226" width="1072" height="304" rx="10" fill="#F5F7FA" stroke="#D0D5DD" stroke-width="1.5" />
+  <path d="M 311 311 L 350 311" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="0" fill="none" marker-end="url(#arrow)" opacity="0.82" />
+<path d="M 591 295 L 636 290" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="0" fill="none" marker-end="url(#arrow)" opacity="0.82" />
+<path d="M 591 328 L 636 376" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="0" fill="none" marker-end="url(#arrow)" opacity="0.82" />
+<path d="M 862 295 L 904 308" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="0" fill="none" marker-end="url(#arrow)" opacity="0.82" />
+<path d="M 862 376 L 904 325" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="0" fill="none" marker-end="url(#arrow)" opacity="0.82" />
+  
+    <g transform="translate(96, 268)">
+      <rect width="215" height="86" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="2" />
+      <circle cx="24" cy="28" r="5" fill="#10B981" />
+      <text x="38" y="33" font-family="Manrope, Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#101828">Figma UI/UX</text>
+      <text x="20" y="60" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="500" fill="#475467">60+ Responsive Pages</text>
+    </g>
+
+    <g transform="translate(356, 268)">
+      <rect width="235" height="86" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2" />
+      <circle cx="24" cy="28" r="5" fill="#1D4ED8" />
+      <text x="38" y="33" font-family="Manrope, Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1E40AF">Drupal CMS Core</text>
+      <text x="20" y="60" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="500" fill="#1D4ED8">Custom Theme &amp; Modules</text>
+    </g>
+
+    <g transform="translate(642, 254)">
+      <rect width="220" height="72" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="2" />
+      <circle cx="24" cy="28" r="5" fill="#10B981" />
+      <text x="38" y="33" font-family="Manrope, Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#101828">REST APIs &amp; i18n</text>
+      <text x="20" y="60" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="500" fill="#475467">Multi-Language Support</text>
+    </g>
+
+    <g transform="translate(642, 344)">
+      <rect width="220" height="72" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="2" />
+      <circle cx="24" cy="28" r="5" fill="#10B981" />
+      <text x="38" y="33" font-family="Manrope, Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#101828">Payment Gateway</text>
+      <text x="20" y="60" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="500" fill="#475467">Custom Module Hook</text>
+    </g>
+
+    <g transform="translate(910, 268)">
+      <rect width="196" height="86" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2" />
+      <circle cx="24" cy="28" r="5" fill="#1D4ED8" />
+      <text x="38" y="33" font-family="Manrope, Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1E40AF">Docker Runtime</text>
+      <text x="20" y="60" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="500" fill="#1D4ED8">Dev/Prod Parity</text>
+    </g>
+
+  <!-- Metrics & Tech -->
+  
+    <g transform="translate(64, 554)">
+      <rect width="340" height="72" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1.5" />
+      <text x="20" y="30" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="600" fill="#667085">DELIVERY SCOPE</text>
+      <text x="20" y="54" font-family="Manrope, Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#101828">60+ Custom Pages</text>
+    </g>
+
+    <g transform="translate(429, 554)">
+      <rect width="340" height="72" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1.5" />
+      <text x="20" y="30" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="600" fill="#667085">TIMELINE</text>
+      <text x="20" y="54" font-family="Manrope, Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#101828">3 Months Delivery</text>
+    </g>
+
+    <g transform="translate(794, 554)">
+      <rect width="340" height="72" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1.5" />
+      <text x="20" y="30" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="600" fill="#667085">CONTAINERIZATION</text>
+      <text x="20" y="54" font-family="Manrope, Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#101828">~50% Faster Setup</text>
+    </g>
+  
+    <g transform="translate(64, 654)">
+      <rect width="128" height="34" rx="6" fill="#F5F7FA" stroke="#D0D5DD" stroke-width="1" />
+      <text x="64" y="22" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="600" fill="#344054">Drupal CMS</text>
+    </g>
+
+    <g transform="translate(204, 654)">
+      <rect width="88" height="34" rx="6" fill="#F5F7FA" stroke="#D0D5DD" stroke-width="1" />
+      <text x="44" y="22" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="600" fill="#344054">Docker</text>
+    </g>
+
+    <g transform="translate(304, 654)">
+      <rect width="88" height="34" rx="6" fill="#F5F7FA" stroke="#D0D5DD" stroke-width="1" />
+      <text x="44" y="22" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="600" fill="#344054">PHP</text>
+    </g>
+
+    <g transform="translate(404, 654)">
+      <rect width="108" height="34" rx="6" fill="#F5F7FA" stroke="#D0D5DD" stroke-width="1" />
+      <text x="54" y="22" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="600" fill="#344054">REST API</text>
+    </g>
+
+    <g transform="translate(524, 654)">
+      <rect width="138" height="34" rx="6" fill="#F5F7FA" stroke="#D0D5DD" stroke-width="1" />
+      <text x="69" y="22" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="600" fill="#344054">Figma UI/UX</text>
+    </g>
+</svg>

@@ -1,4 +1,5 @@
-import React, { useEffect } from "react";
+import React, { Suspense, lazy } from "react";
+import { MotionConfig } from "framer-motion";
 import Navbar from "./Navbar";
 import Hero from "./Hero";
 import About from "./About";
@@ -6,43 +7,62 @@ import Services from "./Services";
 import Achievements from "./Achievements";
 import Skills from "./Skills";
 import Experience from "./Experience";
-import Projects from "./Projects";
-import Certificates from "./Certificates";
-import Education from "./Education";
 import Contact from "./Contact";
 import Footer from "./Footer";
-import MouseFollower from "./MouseFollower";
+import { useTheme } from "../hooks/useTheme";
+
+const Projects = lazy(() => import("./Projects"));
+const Certificates = lazy(() => import("./Certificates"));
+const Education = lazy(() => import("./Education"));
+
+function SectionFallback({ minHeight = "420px" }) {
+  return (
+    <div
+      style={{ minHeight }}
+      className="w-full flex items-center justify-center py-20 text-xs font-mono text-[var(--text-muted)]"
+      aria-hidden="true"
+    >
+      Loading section...
+    </div>
+  );
+}
 
 export default function Portfolio() {
-  useEffect(() => {
-    document.documentElement.classList.remove("dark");
-    document.documentElement.classList.add("light");
-  }, []);
+  const { theme, toggleTheme } = useTheme();
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-indigo-600 selection:text-white transition-colors duration-300 relative">
-      {/* Desktop Mouse Aura Follower */}
-      <MouseFollower />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[var(--bg-main)] text-[var(--text-body)] font-sans selection:bg-[#1D4ED8] selection:text-white transition-colors duration-300 relative">
+        <a
+          href="#main-content"
+          className="visually-hidden fixed left-4 top-4 z-[60] rounded-md bg-[#1D4ED8] px-4 py-2 text-xs font-bold text-white shadow-lg focus:outline-none"
+        >
+          Skip to main content
+        </a>
 
-      {/* Sticky Glassmorphic Navbar */}
-      <Navbar />
+        <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
-      {/* Main Content Sections */}
-      <main className="relative z-10 space-y-4">
-        <Hero />
-        <About />
-        <Services />
-        <Achievements />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Certificates />
-        <Education />
-        <Contact />
-      </main>
+        <main id="main-content" tabIndex={-1} className="relative z-10 outline-none">
+          <Hero theme={theme} />
+          <About />
+          <Services />
+          <Achievements />
+          <Skills />
+          <Experience />
+          <Suspense fallback={<SectionFallback minHeight="560px" />}>
+            <Projects />
+          </Suspense>
+          <Suspense fallback={<SectionFallback minHeight="440px" />}>
+            <Certificates theme={theme} />
+          </Suspense>
+          <Suspense fallback={<SectionFallback minHeight="360px" />}>
+            <Education />
+          </Suspense>
+          <Contact />
+        </main>
 
-      {/* Footer */}
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

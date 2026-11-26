@@ -104,7 +104,7 @@ export const SKILLS_CATEGORIZED = [
     skills: [
       { name: "Python", logo: "/logos/python.svg", desc: "Core language for backend, automation & microservices" },
       { name: "JavaScript", logo: "/logos/javascript.svg", desc: "ES6+ dynamic web logic & full-stack development" },
-      { name: "PHP", logo: "/logos/drupal.svg", desc: "Server-side web development & Drupal CMS custom extensions" }
+      { name: "PHP", logo: "/logos/php.svg", desc: "Server-side web development & Drupal CMS custom extensions" }
     ]
   },
   {
@@ -122,7 +122,7 @@ export const SKILLS_CATEGORIZED = [
       { name: "HTML5", logo: "/logos/html5.svg", desc: "Semantic web page structure & markup" },
       { name: "CSS3", logo: "/logos/css3.svg", desc: "Modern layouts, flexbox, grid & keyframe animations" },
       { name: "Bootstrap", logo: "/logos/bootstrap.svg", desc: "Responsive UI layout framework" },
-      { name: "Tailwind CSS", logo: "/logos/css3.svg", desc: "Utility-first CSS styling framework" }
+      { name: "Tailwind CSS", logo: "/logos/tailwindcss.svg", desc: "Utility-first CSS styling framework" }
     ]
   },
   {
@@ -237,9 +237,12 @@ export const EXPERIENCE = [
 
 export const PROJECTS = [
   {
+    slug: "drupal-shoc",
     title: "DRUPAL: SHOC (SADC Regional Government Project)",
     category: "Government Enterprise CMS & Full-Stack Platform",
     featured: true,
+    previewImage: "/projects/drupal-shoc.svg",
+    previewAlt: "Architecture and UI delivery diagram for the DRUPAL SHOC SADC Regional Government platform",
     desc: "Developed a custom Drupal theme by implementing Figma-based UI/UX designs, delivering a responsive and pixel-perfect interface across 60+ pages within a 3-month timeline. Built and integrated custom Drupal modules with REST API integrations, multi-language support, and payment gateway integration.",
     tags: ["Drupal CMS", "Docker", "PHP", "REST API", "Full Stack", "Figma UI/UX"],
     status: "Production Live",
@@ -249,12 +252,32 @@ export const PROJECTS = [
       "Pixel-perfect 60+ page custom theme delivered in 3 months",
       "Built custom REST API integrations & multi-language localization",
       "Dockerized container deployment cutting environment setup time by ~50%"
-    ]
+    ],
+    caseStudy: {
+      problemStatement:
+        "Deliver a unified, responsive multi-language regional government web platform spanning 60+ pages with custom module workflows, external API synchronization, and consistent dev-to-prod deployment within a strict 3-month timeline.",
+      responsibilities: [
+        "Translated Figma UI/UX specifications into a custom responsive Drupal theme across 60+ pages.",
+        "Developed custom PHP/Drupal modules for REST API integrations, localization, and payment gateway hooks.",
+        "Containerized the Drupal stack with Docker to standardize development and production environments."
+      ],
+      architectureSteps: [
+        { stage: "UI Layer", detail: "Figma UI/UX -> Custom Twig & Drupal Theme (60+ pages)" },
+        { stage: "Application Layer", detail: "Custom Drupal Modules + Multi-Language Localization" },
+        { stage: "Integrations", detail: "REST API Endpoints & Payment Gateway Integration" },
+        { stage: "Runtime", detail: "Docker Container Deployment across Dev & Production" }
+      ],
+      implementation:
+        "Combined modular Drupal theme components with custom PHP service extensions and external REST API consumers, packaged into repeatable Docker containers for streamlined team onboarding and deployment."
+    }
   },
   {
+    slug: "multicloud-terraform",
     title: "Multi-cloud Infrastructure (Terraform)",
     category: "Infrastructure as Code & Cloud Automation",
     featured: false,
+    previewImage: "/projects/multicloud-terraform.svg",
+    previewAlt: "Multi-cloud Terraform Infrastructure as Code architecture spanning AWS and Microsoft Azure",
     desc: "Automated infrastructure provisioning across AWS and Azure using modularized Infrastructure as Code (IaC) with Terraform for scalable, repeatable, and audited cloud environments.",
     tags: ["Terraform", "AWS", "Azure", "IaC", "Cloud Infrastructure"],
     status: "Infrastructure",
@@ -263,12 +286,31 @@ export const PROJECTS = [
     highlights: [
       "Multi-cloud AWS & Azure automated infrastructure provisioning",
       "Modular IaC templates for zero drift deployment"
-    ]
+    ],
+    caseStudy: {
+      problemStatement:
+        "Eliminate manual cloud configuration discrepancies and establish repeatable, version-controlled infrastructure provisioning across both AWS and Microsoft Azure.",
+      responsibilities: [
+        "Authored reusable Terraform modules covering networking, compute, and access boundaries.",
+        "Standardized environment provisioning workflows for repeatable AWS and Azure deployments.",
+        "Maintained state discipline to prevent configuration drift across environments."
+      ],
+      architectureSteps: [
+        { stage: "IaC Definitions", detail: "Modular Terraform Templates & Variables" },
+        { stage: "Validation", detail: "Execution Plans & Drift-Controlled State" },
+        { stage: "Target Clouds", detail: "Provisioned AWS & Azure Cloud Resources" }
+      ],
+      implementation:
+        "Structured cloud resources into composable Terraform modules enabling consistent, audited deployments across AWS and Azure."
+    }
   },
   {
+    slug: "kubernetes-cluster",
     title: "Kubernetes Cluster Deployment",
     category: "Cloud Orchestration & High Availability",
     featured: false,
+    previewImage: "/projects/kubernetes-cluster.svg",
+    previewAlt: "Production Kubernetes cluster deployment diagram with Terraform, Ansible, and Amazon EKS",
     desc: "Provisioned and bootstrapped a production-ready Kubernetes cluster using IaC (Terraform) and configuration management (Ansible). Configured high availability, auto-scaling, and seamless service discovery.",
     tags: ["Kubernetes", "Terraform", "Ansible", "Amazon EKS", "AWS"],
     status: "Cluster Production",
@@ -277,12 +319,31 @@ export const PROJECTS = [
     highlights: [
       "Production-grade Kubernetes cluster setup via Terraform & Ansible",
       "Configured auto-scaling, ingress routing, and high availability"
-    ]
+    ],
+    caseStudy: {
+      problemStatement:
+        "Bootstrap a resilient, production-ready Kubernetes environment on AWS with repeatable provisioning, automated node configuration, and reliable ingress routing.",
+      responsibilities: [
+        "Provisioned AWS cluster infrastructure and Amazon EKS resources using Terraform.",
+        "Automated node configuration and bootstrap steps with Ansible playbooks.",
+        "Configured ingress controllers, service discovery, and workload auto-scaling."
+      ],
+      architectureSteps: [
+        { stage: "Provisioning", detail: "Terraform AWS & EKS Infrastructure" },
+        { stage: "Configuration", detail: "Ansible Cluster Bootstrap Playbooks" },
+        { stage: "Orchestration", detail: "Kubernetes High Availability, Auto-Scaling & Ingress" }
+      ],
+      implementation:
+        "Paired Terraform infrastructure provisioning with Ansible configuration playbooks to stand up high-availability Kubernetes clusters with automated scaling and routing."
+    }
   },
   {
+    slug: "springboot-microservice",
     title: "Spring Boot Microservice Deployment",
     category: "Containerization & K8s Orchestration",
     featured: false,
+    previewImage: "/projects/springboot-microservice.svg",
+    previewAlt: "Spring Boot multi-stage Docker containerization and Kubernetes rolling update flow",
     desc: "Containerized a Spring Boot Java microservice using multi-stage Dockerfiles and deployed it on Kubernetes. Ensured zero-downtime rolling updates, auto-scaling, and service discovery.",
     tags: ["Docker", "Kubernetes", "Spring Boot", "CI/CD", "Java"],
     status: "Deployed",
@@ -291,12 +352,31 @@ export const PROJECTS = [
     highlights: [
       "Optimized multi-stage Docker builds for minimal container sizes",
       "Deployed on K8s with zero-downtime rolling update strategy"
-    ]
+    ],
+    caseStudy: {
+      problemStatement:
+        "Package a Java Spring Boot microservice into a lean container image and deploy it onto Kubernetes without service interruption during releases.",
+      responsibilities: [
+        "Built multi-stage Dockerfiles separating compilation dependencies from the runtime image.",
+        "Defined Kubernetes deployment manifests with rolling update strategies and auto-scaling.",
+        "Configured internal service discovery and automated CI/CD rollout steps."
+      ],
+      architectureSteps: [
+        { stage: "Build", detail: "Java Spring Boot Multi-Stage Dockerfile" },
+        { stage: "Delivery", detail: "Automated CI/CD Container Release" },
+        { stage: "Orchestration", detail: "Kubernetes Rolling Updates & Service Discovery" }
+      ],
+      implementation:
+        "Reduced runtime container footprint through multi-stage builds and configured Kubernetes rolling deployments for uninterrupted service availability."
+    }
   },
   {
+    slug: "python-microservices",
     title: "Python Microservices Application",
     category: "Full Stack Microservices Architecture",
     featured: false,
+    previewImage: "/projects/python-microservices.svg",
+    previewAlt: "Five containerized Python microservices behind Nginx load balancer on Kubernetes",
     desc: "Built and deployed a set of 5 containerized Python microservices using Docker and Terraform on a Kubernetes cluster. Configured Nginx load balancers and persistent volumes for reliable data storage.",
     tags: ["Python", "Django", "Microservices", "Docker", "Kubernetes", "Terraform"],
     status: "Microservices",
@@ -305,12 +385,31 @@ export const PROJECTS = [
     highlights: [
       "5 containerized Python microservices working in sync",
       "Persistent volume mounts & Nginx reverse proxy load balancing"
-    ]
+    ],
+    caseStudy: {
+      problemStatement:
+        "Architect and deploy a coordinated multi-service Python application on Kubernetes with reliable traffic routing and persistent stateful storage.",
+      responsibilities: [
+        "Developed and containerized 5 cooperating Python microservices with Docker.",
+        "Provisioned Kubernetes cluster resources via Terraform.",
+        "Configured Nginx reverse proxy load balancing and Kubernetes persistent volume mounts."
+      ],
+      architectureSteps: [
+        { stage: "Ingress", detail: "Nginx Reverse Proxy & Load Balancing" },
+        { stage: "Services", detail: "5 Containerized Python / Django Microservices" },
+        { stage: "Infrastructure", detail: "Terraform-Provisioned Kubernetes + Persistent Volumes" }
+      ],
+      implementation:
+        "Orchestrated five independent Python service containers on Kubernetes behind an Nginx proxy layer backed by persistent volume mounts."
+    }
   },
   {
+    slug: "ansible-automation",
     title: "Ansible Automation (Java & React)",
     category: "Application Release Automation",
     featured: false,
+    previewImage: "/projects/ansible-automation.svg",
+    previewAlt: "Ansible release automation pipeline for Java backend and React.js frontend on Linux",
     desc: "Automated Java backend and React frontend application deployments using customized Ansible playbooks for zero-error continuous delivery and server provisioning.",
     tags: ["Ansible", "Automation", "React.js", "Java", "Linux"],
     status: "Automated",
@@ -319,12 +418,31 @@ export const PROJECTS = [
     highlights: [
       "Custom Ansible playbooks for single-click deployment",
       "Zero-downtime web server configuration management"
-    ]
+    ],
+    caseStudy: {
+      problemStatement:
+        "Replace manual multi-server release steps for Java backend services and React frontend builds with repeatable, idempotent deployment automation.",
+      responsibilities: [
+        "Created custom Ansible playbooks covering Linux host provisioning and package configuration.",
+        "Automated coordinated rollout of Java backend artifacts and React.js frontend builds.",
+        "Standardized web server configuration management for reliable releases."
+      ],
+      architectureSteps: [
+        { stage: "Control Node", detail: "Custom Ansible Release Playbooks" },
+        { stage: "Workloads", detail: "React.js Frontend + Java Backend Artifacts" },
+        { stage: "Target Hosts", detail: "Automated Linux Server & Web Config" }
+      ],
+      implementation:
+        "Consolidated server setup and dual-stack release tasks into idempotent Ansible playbooks ensuring consistent deployments."
+    }
   },
   {
+    slug: "gitops-cicd",
     title: "GitOps CI/CD Pipeline",
     category: "DevSecOps & Release Engineering",
     featured: false,
+    previewImage: "/projects/gitops-cicd.svg",
+    previewAlt: "GitOps CI/CD pipeline connecting GitHub Actions, SonarQube, Docker, and ArgoCD",
     desc: "Designed GitHub Actions & ArgoCD pipelines for automated container image builds, SonarQube static code vulnerability scanning, and git-triggered Kubernetes cluster synchronization.",
     tags: ["GitOps", "ArgoCD", "GitHub Actions", "SonarQube", "Docker"],
     status: "GitOps Pipeline",
@@ -333,12 +451,32 @@ export const PROJECTS = [
     highlights: [
       "Automated continuous delivery using ArgoCD & GitOps",
       "Integrated static security analysis with SonarQube"
-    ]
+    ],
+    caseStudy: {
+      problemStatement:
+        "Integrate automated code quality checks, container image builds, and declarative Kubernetes cluster synchronization into a unified GitOps workflow.",
+      responsibilities: [
+        "Authored GitHub Actions CI workflows for automated builds and Docker image publishing.",
+        "Integrated SonarQube static code analysis for security and quality gates.",
+        "Configured ArgoCD GitOps synchronization for declarative Kubernetes delivery."
+      ],
+      architectureSteps: [
+        { stage: "CI Pipeline", detail: "GitHub Actions Workflow Trigger" },
+        { stage: "DevSecOps Gate", detail: "SonarQube Static Security Scan" },
+        { stage: "Packaging", detail: "Docker Image Build & Manifest Update" },
+        { stage: "GitOps CD", detail: "ArgoCD Sync to Kubernetes Cluster" }
+      ],
+      implementation:
+        "Connected GitHub Actions CI pipelines and SonarQube static scanning directly with ArgoCD declarative reconciliation."
+    }
   },
   {
+    slug: "monitoring-prometheus-grafana",
     title: "Monitoring with Prometheus & Grafana",
     category: "Observability & Infrastructure Telemetry",
     featured: false,
+    previewImage: "/projects/monitoring-prometheus-grafana.svg",
+    previewAlt: "Observability stack diagram with Prometheus metrics scraping, CloudWatch, Alertmanager, and Grafana",
     desc: "Established full-stack telemetry and real-time operational metrics across cloud infrastructure and applications using Prometheus metrics collection and Grafana visualization dashboards.",
     tags: ["Prometheus", "Grafana", "CloudWatch", "Monitoring", "Alerting"],
     status: "Live Telemetry",
@@ -347,7 +485,23 @@ export const PROJECTS = [
     highlights: [
       "Custom Grafana dashboards for cluster & host metrics",
       "Configured Prometheus Alertmanager for proactive incident response"
-    ]
+    ],
+    caseStudy: {
+      problemStatement:
+        "Provide unified operational visibility and proactive incident alerting across application workloads and underlying cloud/Linux host infrastructure.",
+      responsibilities: [
+        "Configured Prometheus scraping across cluster workloads and host infrastructure targets.",
+        "Built custom Grafana dashboards visualizing cluster, host, and CloudWatch telemetry.",
+        "Set up Prometheus Alertmanager rules for proactive operational notifications."
+      ],
+      architectureSteps: [
+        { stage: "Telemetry Sources", detail: "Cluster Nodes, Apps & AWS CloudWatch" },
+        { stage: "Collection", detail: "Prometheus Time-Series Scraping" },
+        { stage: "Visualization & Alerting", detail: "Grafana Dashboards + Alertmanager" }
+      ],
+      implementation:
+        "Unified metrics collection and alerting through Prometheus and Alertmanager with real-time Grafana operational dashboards."
+    }
   }
 ];
 

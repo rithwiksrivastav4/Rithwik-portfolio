@@ -1,44 +1,61 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { Award } from "lucide-react";
 import { ACHIEVEMENTS } from "../data/portfolioData";
+import AnimatedContent from "./animations/AnimatedContent";
+import ScrollFloat from "./animations/ScrollFloat";
 
 export default function Achievements() {
   return (
-    <section className="py-16 relative overflow-hidden bg-white border-y border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-bold">
-            <Award size={14} /> PROVEN TRACK RECORD
+    <section
+      aria-labelledby="impact-heading"
+      className="section-space relative bg-[var(--bg-alt)] border-b border-[var(--border-hairline)]"
+    >
+      <div className="gutter-x space-y-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[var(--border-hairline)] pb-8">
+          <div className="space-y-3">
+            <span className="inline-flex items-center gap-3 text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)]">
+              <span className="h-px w-6 bg-[var(--accent-primary)]" aria-hidden="true" />
+              <span>Proven Delivery</span>
+            </span>
+            <ScrollFloat
+              tag="h2"
+              effect="float"
+              splitBy="words"
+              stagger={0.035}
+              animationDuration={0.7}
+              containerClassName="text-fluid-h2 font-display font-extrabold text-[var(--text-heading)]"
+            >
+              Operational Impact & Metrics
+            </ScrollFloat>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Key Operational <span className="gradient-text-indigo">Impact & Metrics</span>
-          </h2>
+          <p className="text-base text-[var(--text-secondary)] max-w-[42ch] leading-relaxed">
+            Production delivery across web engineering platforms, multi-cloud infrastructure, and containerized workloads.
+          </p>
         </div>
 
-        {/* Counter Cards Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-          {ACHIEVEMENTS.map((item, idx) => (
-            <motion.div
+        {/* Clean Unboxed Typographic Figures */}
+        <AnimatedContent
+          distance={16}
+          duration={0.5}
+          stagger={0.05}
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-10 gap-x-8"
+        >
+          {ACHIEVEMENTS.map((item) => (
+            <div
               key={item.label}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="p-6 rounded-3xl bg-slate-50 border border-slate-200 text-center space-y-2 hover:border-indigo-400 transition-all shadow-sm hover:shadow-md"
+              className="space-y-2 border-l border-[var(--border-hairline)] pl-5"
             >
-              <div className="text-3xl sm:text-4xl font-black text-slate-900">
-                <span className="gradient-text-indigo">
-                  {item.value}
+              <div className="text-fluid-stat font-display font-extrabold tabular-nums text-[var(--text-heading)]">
+                <span>{item.value}</span>
+                <span className="text-[var(--accent-primary)] text-2xl sm:text-3xl font-bold">
+                  {item.suffix}
                 </span>
-                <span className="text-indigo-700 text-xl font-bold">{item.suffix}</span>
               </div>
-              <div className="text-xs font-mono font-bold text-slate-700 uppercase tracking-wider">
+              <div className="text-sm font-medium text-[var(--text-secondary)]">
                 {item.label}
               </div>
-            </motion.div>
+            </div>
           ))}
-        </div>
+        </AnimatedContent>
       </div>
     </section>
   );
